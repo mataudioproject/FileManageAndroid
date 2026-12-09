@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>MAT FILE MANAGER</title>
+
+<style>
+:root {
+    --bg: #080808;
+    --panel: #101010;
+    --panel2: #151515;
+    --border: #292929;
+    --blue: #087cff;
+    --text: #f5f7fa;
+    --muted: #9299a5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 65px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    background: #080808;
+    z-index: 5;
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+}
+
+.hero-main {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: #63aaff;
+    background: #087cff18;
+    border: 1px solid #087cff55;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 11px;
+    width: max-content;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 18px 0 10px;
+}
+
+h1 span {
+    color: var(--blue);
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, #101a2a, #101010 65%);
+}
+
+.logo-placeholder {
+    width: 125px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    background: #087cff;
+    border: 1px solid #3695ff;
+    border-radius: 8px;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    box-shadow: 0 10px 35px #087cff35;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 20px;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #258bff;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #0068dc;
+}
+
+.button.secondary {
+    background: var(--panel2);
+    border-color: var(--border);
+}
+
+.section-title {
+    font-size: 21px;
+    margin: 38px 0 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.feature {
+    min-height: 145px;
+}
+
+.feature-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #087cff20;
+    color: #55a4ff;
+    font-size: 20px;
+}
+
+.feature h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 12px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.info-item {
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.info-item small {
+    color: var(--muted);
+}
+
+.info-item strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.download-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(110deg, #0c1d33, #101010);
+}
+
+.download-card h2 {
+    margin: 0;
+}
+
+.notice {
+    border-left: 3px solid var(--blue);
+    padding: 12px 15px;
+    background: #087cff10;
+    color: #aeb9c8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.changelog p {
+    margin: 8px 0;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 7%;
+    color: #777;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 0 18px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 22px 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .download-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media(max-width:400px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">MAT <span>AUDIO PROJECT</span></div>
+
+    <nav>
+        <a href="#features">Fitur</a>
+        <a href="#information">Informasi</a>
+        <a href="#download">Download</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="card hero-main">
+            <div class="tag">MAT AUDIO PROJECT / ANDROID APP</div>
+
+            <h1>MAT FILE <span>MANAGER</span></h1>
+
+            <p>
+                Kelola file Android dengan lebih mudah.
+                Satu aplikasi untuk menjelajahi, mengatur,
+                mencari, dan mengelola file perangkat.
+            </p>
+
+            <div>
+                <a class="button" href="#download">Download APK ↓</a>
+                <a class="button secondary" href="#features">Lihat Fitur</a>
+            </div>
+        </div>
+
+        <div class="card logo-card">
+            <div class="logo-placeholder">MAT</div>
+            <h3>MAT FILE MANAGER</h3>
+            <p>Developed by MAT Audio Project</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title" id="features">Fitur Aplikasi</h2>
+
+    <section class="grid">
+
+        <div class="card feature">
+            <div class="feature-icon">📁</div>
+            <h3>File Explorer</h3>
+            <p>Jelajahi folder dan file dalam penyimpanan perangkat.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">🔎</div>
+            <h3>Search Files</h3>
+            <p>Cari file berdasarkan nama dengan lebih praktis.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">📋</div>
+            <h3>Copy & Paste</h3>
+            <p>Salin dan tempel file maupun folder.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">✂️</div>
+            <h3>Cut & Move</h3>
+            <p>Pindahkan file ke folder tujuan.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">📝</div>
+            <h3>Rename</h3>
+            <p>Ganti nama file dan folder.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">🗑️</div>
+            <h3>Delete</h3>
+            <p>Hapus file dan folder yang tidak diperlukan.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">➕</div>
+            <h3>New Folder</h3>
+            <p>Buat folder baru di lokasi yang diinginkan.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">📄</div>
+            <h3>New File</h3>
+            <p>Buat file baru langsung dari aplikasi.</p>
+        </div>
+
+        <div class="card feature">
+            <div class="feature-icon">🗂️</div>
+            <h3>File Categories</h3>
+            <p>Kelompokkan tampilan berdasarkan jenis file.</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title" id="information">Informasi Aplikasi</h2>
+
+    <section class="info-grid">
+
+        <div class="info-item">
+            <small>Nama</small>
+            <strong>MAT FILE MANAGER</strong>
+        </div>
+
+        <div class="info-item">
+            <small>Versi</small>
+            <strong>1.0</strong>
+        </div>
+
+        <div class="info-item">
+            <small>Platform</small>
+            <strong>Android</strong>
+        </div>
+
+        <div class="info-item">
+            <small>Minimum Android</small>
+            <strong>Android 7.0</strong>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Tentang Aplikasi</h2>
+
+    <section class="card">
+        <h3>File management, made simple.</h3>
+
+        <p>
+            MAT FILE MANAGER merupakan aplikasi pengelola file
+            Android dari MAT Audio Project. Aplikasi ini dibuat
+            untuk membantu pengguna mengatur file dan folder
+            melalui satu antarmuka.
+        </p>
+
+        <div class="notice">
+            Aplikasi membutuhkan izin akses penyimpanan agar dapat
+            mengelola file. Akses ke folder tertentu tetap dibatasi
+            oleh sistem Android.
+        </div>
+    </section>
+
+    <h2 class="section-title" id="download">Download</h2>
+
+    <section class="card download-card">
+
+        <div>
+            <div class="tag">ANDROID APPLICATION</div>
+
+            <h2>MAT FILE MANAGER v1.0</h2>
+
+            <p>Unduh file APK untuk memasang aplikasi di perangkat Android.</p>
+
+            <p>Format: APK · Developer: MAT Audio Project</p>
+        </div>
+
+        <a class="button" href="FileManage.apk" download>
+            ↓ DOWNLOAD APK
+        </a>
+
+    </section>
+
+    <h2 class="section-title">Changelog</h2>
+
+    <section class="card changelog">
+        <h3>Version 1.0</h3>
+        <p>• Tampilan utama aplikasi</p>
+        <p>• Penjelajahan folder</p>
+        <p>• Pengelolaan file dan folder</p>
+        <p>• Pencarian dan kategori file</p>
+    </section>
+
+</main>
+
+<footer>
+    <div>© 2026 MAT AUDIO PROJECT</div>
+    <div>MAT FILE MANAGER · Official Download Page</div>
+</footer>
+
+</body>
+</html>
